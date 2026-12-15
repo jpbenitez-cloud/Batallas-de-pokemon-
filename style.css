@@ -1,0 +1,312 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 40px 15px;
+    background: linear-gradient(135deg, #dc2626, #7f1d1d);
+    border-bottom: 5px solid #facc15;
+}
+
+header h1 {
+    color: #facc15;
+    font-size: 38px;
+    margin: 0;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    background: #1e293b;
+    color: white;
+    font-size: 16px;
+}
+
+input {
+    flex: 1;
+    min-width: 180px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #facc15;
+    color: #111827;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #fde047;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#search-button {
+    background: #2563eb;
+    color: white;
+}
+
+#search-button:hover {
+    background: #3b82f6;
+}
+
+.pokemon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pokemon-card {
+    position: relative;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-6px);
+    border-color: #facc15;
+    box-shadow: 0 0 20px #facc1533;
+}
+
+.pokemon-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+.pokemon-card:hover img {
+    transform: scale(1.12);
+}
+
+.type {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.electrico {
+    background: #ca8a04;
+}
+
+.fuego {
+    background: #dc2626;
+}
+
+.agua {
+    background: #2563eb;
+}
+
+.planta {
+    background: #16a34a;
+}
+
+.psiquico {
+    background: #db2777;
+}
+
+.fantasma {
+    background: #7c3aed;
+}
+
+.normal {
+    background: #64748b;
+}
+
+.dragon {
+    background: #4338ca;
+}
+
+.stat {
+    text-align: left;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.bar {
+    height: 7px;
+    background: #475569;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: #22c55e;
+    border-radius: 10px;
+}
+
+.favorite {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    font-size: 24px;
+    padding: 5px;
+    color: #facc15;
+}
+
+.favorite:hover {
+    background: transparent;
+    transform: scale(1.2);
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px;
+    background: #1e293b;
+    border-radius: 15px;
+    color: #94a3b8;
+}
+
+.arena {
+    margin-top: 45px;
+    padding: 30px;
+    border: 2px solid #facc15;
+    border-radius: 20px;
+    background: #1e293b;
+    text-align: center;
+}
+
+.fighters {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.fighter {
+    width: 42%;
+    min-width: 0;
+}
+
+.fighter select {
+    width: 100%;
+}
+
+.fighter img {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 190px;
+    object-fit: contain;
+    margin: auto;
+}
+
+progress {
+    width: 100%;
+    height: 20px;
+    accent-color: #22c55e;
+}
+
+#battleBtn {
+    background: #ef4444;
+    color: white;
+    font-size: 17px;
+}
+
+#result {
+    color: #facc15;
+    min-height: 35px;
+}
+
+.attack {
+    animation: attack 0.45s ease;
+}
+
+.damage {
+    animation: damage 0.45s ease;
+}
+
+@keyframes attack {
+    50% {
+        transform: scale(1.15) translateY(-15px);
+    }
+}
+
+@keyframes damage {
+    25%, 75% {
+        transform: translateX(10px);
+        filter: brightness(1.8);
+    }
+
+    50% {
+        transform: translateX(-10px);
+    }
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .arena {
+        padding: 15px;
+    }
+
+    .fighter img {
+        height: 130px;
+    }
+
+    .controls input {
+        width: 100%;
+    }
+
+    .controls button {
+        flex: 1;
+    }
+}

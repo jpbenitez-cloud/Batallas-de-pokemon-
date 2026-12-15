@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Battle Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>⚡ Pokémon Battle Arena</h1>
+        <p>Explora, elige y demuestra quién es el mejor entrenador.</p>
+    </header>
+
+    <main>
+        <section class="controls">
+
+            <input type="text" id="search-input"
+                placeholder="Busca un Pokémon..."
+                aria-label="Buscar Pokémon">
+
+            <button id="search-button">Buscar</button>
+
+            <button id="favoritesBtn">⭐ Favoritos</button>
+
+            <button id="allBtn">Todos</button>
+
+        </section>
+
+        <h2>Pokédex</h2>
+
+        <ul id="pokemon-list" class="pokemon-grid"></ul>
+
+        <section class="arena">
+
+            <h2>⚔️ Arena de batalla</h2>
+
+            <p>Selecciona dos Pokémon para comenzar.</p>
+
+            <div class="fighters">
+
+                <div class="fighter">
+                    <select id="pokemon1"></select>
+
+                    <img id="fighter1" alt="Primer Pokémon">
+
+                    <progress id="health1"
+                        value="100" max="100">
+                    </progress>
+                </div>
+
+                <h2>VS</h2>
+
+                <div class="fighter">
+                    <select id="pokemon2"></select>
+
+                    <img id="fighter2" alt="Segundo Pokémon">
+
+                    <progress id="health2"
+                        value="100" max="100">
+                    </progress>
+                </div>
+
+            </div>
+
+            <button id="battleBtn">🔥 Iniciar batalla</button>
+
+            <h3 id="result" aria-live="polite"></h3>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Pokémon Battle Arena | Proyecto final - Sesión 29</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
